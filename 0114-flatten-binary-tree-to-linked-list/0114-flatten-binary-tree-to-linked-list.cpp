@@ -11,21 +11,20 @@
  */
 class Solution {
 public:
-    void dfs(TreeNode*&prev,TreeNode*root){
-        if(root==nullptr)return;
-        TreeNode*temp1=root->left;
-        TreeNode*temp2=root->right;
-       if(prev!=nullptr){
-        prev->right=root;
-       } 
-       prev=root;
-        root->left=nullptr;
-        dfs(prev,temp1);
-        dfs(prev,temp2);
-    }
     void flatten(TreeNode* root) {
-        TreeNode*temp=nullptr;
-        dfs(temp,root);
-
+        TreeNode*current=root;
+        while(current!=nullptr){
+            if(current->left!=nullptr){
+                TreeNode*rightmost=current->left;
+                while(rightmost->right!=nullptr){
+                    rightmost=rightmost->right;
+                }
+                rightmost->right=current->right;
+                current->right=current->left;
+                current->left=nullptr;
+               
+            }
+             current=current->right;
+        }
     }
 };
