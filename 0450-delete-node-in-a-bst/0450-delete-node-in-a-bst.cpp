@@ -43,11 +43,16 @@ public:
             return root;
         }
         TreeNode*temp2=temp->right;
-        while(temp2->left!=nullptr){
+        if(temp2->left==nullptr){
+            temp->val=temp2->val;
+            temp->right=temp2->right;
+            return root;
+        }
+        while(temp2->left->left!=nullptr){
             temp2=temp2->left;
         }
-        temp->val=temp2->val;
-       temp->right=deleteNode(temp->right,temp2->val);
+        temp->val=temp2->left->val;
+       temp2->left=temp2->left->right;
         return root;
     }
 };
