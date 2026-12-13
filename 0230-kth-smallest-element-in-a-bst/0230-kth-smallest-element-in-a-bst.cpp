@@ -11,18 +11,22 @@
  */
 class Solution {
 public:
-   int dfs(TreeNode*root){
-    if(root==nullptr)return 0;
-    return 1+dfs(root->left)+dfs(root->right);
-   }
-    int kthSmallest(TreeNode* root, int k) {
-    
-        int c=dfs(root->left);
-        
-        c++;
-        if(c==k)return root->val;
-        if(c<k)return kthSmallest(root->right,k-c);
-        return kthSmallest(root->left,k);
 
+    void inorder(TreeNode*root,int &k,int &ans){
+        if(root==nullptr)return ;
+        
+        inorder(root->left,k,ans);
+        k--;
+        if(k==0){
+            ans=root->val;
+            return ;
+        }
+        inorder(root->right,k,ans);
+
+    }
+    int kthSmallest(TreeNode* root, int k) {
+        int ans;
+        inorder(root,k,ans);
+        return ans;
     }
 };
