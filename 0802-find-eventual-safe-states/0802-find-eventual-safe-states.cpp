@@ -17,16 +17,19 @@ public:
             if(v[i]==0)q.push(i);
         }
         vector<int>ans;
+        vector<int>safe(n,0);
         while(!q.empty()){
             int p=q.front();
             q.pop();
-            ans.push_back(p);
+            safe[p]=1;
             for(int j:adj[p]){
                 v[j]--;
                 if(v[j]==0)q.push(j);
             }
         }
-        sort(ans.begin(),ans.end());
+        for(int i=0;i<n;i++){
+            if(safe[i]==1)ans.push_back(i);
+        }
         return ans;
     }
 };
