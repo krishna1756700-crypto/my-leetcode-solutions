@@ -1,42 +1,32 @@
 class Solution {
 public:
-
-    bool dfs(vector<int>&visited,int node,vector<vector<int>>&adj){
-        visited[node]=3;
-        for(int p:adj[node]){
-            if(visited[p]==-1||(visited[p]==0&&dfs(visited,p,adj)==false)){
-                visited[node]=-1;
-                return false;
-            }
-            if(visited[p]==3){
-                visited[node]=-1;return false;
-            }
-
-        }
-        visited[node]=1;
-        return true;
-    }
     vector<int> eventualSafeNodes(vector<vector<int>>& graph) {
         int n=graph.size();
-
-        
-        vector<int>visited(n,0);
+        vector<int>v(n);
         for(int i=0;i<n;i++){
-            if(graph[i].size()==0)visited[i]=1;
+            v[i]=graph[i].size();
         }
+        vector<vector<int>>adj(n);
         for(int i=0;i<n;i++){
-            if(visited[i]==0)dfs(visited,i,graph);
+            for(int j:graph[i]){
+                adj[j].push_back(i);
+            }
+        }
+        queue<int>q;
+        for(int i=0;i<n;i++){
+            if(v[i]==0)q.push(i);
         }
         vector<int>ans;
-        for(int i=0;i<n;i++){
-            if(visited[i]==1)ans.push_back(i);
+        while(!q.empty()){
+            int p=q.front();
+            q.pop();
+            ans.push_back(p);
+            for(int j:adj[p]){
+                v[j]--;
+                if(v[j]==0)q.push(j);
+            }
         }
+        sort(ans.begin(),ans.end());
         return ans;
-
-
-
-
-
-
     }
 };
